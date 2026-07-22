@@ -1,0 +1,25 @@
+---
+import { Footer, ProgressiveBlur  } from "@/components/index.ts";
+import '@/styles/global.css'
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title}</title>
+    </head>
+    <body class="min-h-dvh flex justify-center text-gray-900 bg-white font-geist">
+        <div class="page w-full max-w-xl min-h-dvh flex flex-col bg-white border-x border-gray-200/70 divide-y divide-gray-200/70">
+            <main class="grow divide-y divide-gray-200/70">
+                <slot />
+            </main>
+            <Footer />
+        </div>
+        <ProgressiveBlur variant='border' />
+    </body>
+</html>

@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@plugin '@tailwindcss/typography';
+@import "@fontsource-variable/handjet";
+@import '@fontsource-variable/geist';
+
+@theme {
+    --font-geist: "Geist Variable", system-ui, sans-serif;
+    --font-handjet: "Handjet Variable", system-ui, sans-serif;
+    --color-brand: #0078FF;
+}
+@layer base {
+    html {
+        scrollbar-gutter: stable;
+        /*background: #f6f3f4;*/
+        @apply bg-white antialiased;
+        font-smooth: always; /* Дополнительно */
+        text-rendering: optimizeLegibility; /* Улучшает кернинг и четкость */
+
+    }
+    p { @apply text-base text-gray-700}
+    li { @apply text-base text-gray-700 }
+
+    /* Continuation of the white background */
+    .page::before {
+        content: "";
+        position: fixed;
+        inset: 0 auto 0 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: var(--container-xl);
+        background: #FFFFFF;
+        border-inline: 1px solid #E5E7EB70;
+        pointer-events: none;
+        z-index: -1;
+    }
+}
+
+@layer components {
+    .btn-focus:focus-visible {
+        @apply outline-none ring-2 ring-brand/70 ring-offset-1;
+    }
+    .card-focus:focus-visible {
+        @apply outline-1 outline-offset-0 outline-brand/70 rounded-[1px];
+    }
+    .link-focus:focus-visible {
+        @apply outline-none text-brand/70;
+    }
+
+    /*.prose {
+      hyphens: auto;
+    }*/
+    .prose-custom ul {
+        @apply ps-6!;
+        list-style-type: square !important;
+    }
+    .prose-custom li {
+        @apply ps-2!;
+    }
+    .prose-custom ul > li::marker {
+        /*content: "▪︎";*/
+        @apply text-brand!;
+    }
+
+    .prose-custom figcaption {
+        @apply mt-1.5! flex gap-1.5 text-gray-500;
+    }
+    .prose-custom figcaption > a {
+        @apply text-gray-500! font-normal! outline-none;
+    }
+
+    .prose-custom figure {
+        @apply my-5!;
+    }
+    .medium-zoom-overlay,
+    .medium-zoom-image--opened {
+        z-index: 100;
+    }
+}

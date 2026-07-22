@@ -1,0 +1,13 @@
+---
+import ArrowLeft from "./icons/ArrowLeft.astro";
+interface Props {
+    href?: string;
+}
+
+const { href = "/" } = Astro.props;
+const backBtnClass = "bg-white text-gray-900 border border-gray-300 inline-flex items-center gap-1.5 py-2.5 px-2.5 text-sm rounded-[10px] transition-colors duration-300 btn-focus hover:bg-gray-100 active:scale-95";
+---
+
+<a href={href} rel="noopener noreferrer" class={`btn-focus ${backBtnClass}`}>
+    <ArrowLeft />
+</a>

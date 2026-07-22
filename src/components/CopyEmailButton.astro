@@ -1,0 +1,35 @@
+---
+const email = "a.sickorsckij@ya.ru"
+---
+
+<button type="button" class="js-copy-email btn-focus cursor-pointer inline-flex items-center justify-center min-w-40 gap-1.5 py-2 px-4 bg-white text-gray-900 text-sm rounded-[10px] border border-gray-300 hover:bg-gray-100 active:scale-97 transition-[background-color, transform] duration-300">
+    <span class="js-email-text">{email}</span>
+</button>
+
+<script>
+    // We search for all buttons with the js-copy-email class on the page
+    const copyButtons = document.querySelectorAll('.js-copy-email');
+
+    copyButtons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const textElement = btn.querySelector('.js-email-text');
+          if (!textElement) return;
+
+          const email = textElement.textContent.trim();
+
+          try {
+            await navigator.clipboard.writeText(email);
+
+            const originalText = textElement.textContent;
+            textElement.textContent = 'Скопировано!';
+
+            setTimeout(() => {
+              textElement.textContent = originalText;
+            }, 2000);
+
+          } catch (err) {
+            console.error('Ошибка копирования:', err);
+          }
+        });
+    });
+</script>

@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+
+interface Stat {
+  value: string;
+  label: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  image: any;
+  imageAlt: string;
+  href: string;
+  badge?: string;
+  stats?: Stat[];
+}
+const { title, description, image, imageAlt, href, badge, stats }: Props = Astro.props;
+---
+
+<a href={href} aria-label={`Подробнее о проекте ${title}`} class="group block card-focus">
+    <!-- Project preview -->
+    <div class="relative aspect-4/3 w-full bg-gray-50 overflow-hidden">
+        <Image src={image} alt={imageAlt} class="h-full w-full object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-105" />
+        {
+          badge && (
+              <span class="absolute top-4 left-4 rounded-full bg-gray-900/30 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
+                  {badge}
+              </span>
+            )
+        }
+    </div>
+    <!-- Description -->
+    <div class="pb-10 pt-6 px-4">
+        <h3 class="text-xl font-semibold mb-2">{title}</h3>
+        <p>{description}</p>
+        {
+            stats && (
+                <div class="flex w-[85%] gap-6 mt-6">
+                    {
+                        stats?.map((stat) => (
+                            <div class="w-1/2 flex flex-col gap-1">
+                                <p class="text-2xl font-semibold text-brand">{stat.value}</p>
+                                <p class="text-sm text-gray-500">{stat.label}</p>
+                            </div>
+                        ))
+                    }
+                </div>
+            )
+        }
+    </div>
+</a>

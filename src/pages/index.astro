@@ -1,0 +1,100 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { StatusDot, Button, CopyEmailButton, ProductCard } from "@/components/index.ts";
+
+const identity = {
+    firstName: "Сикорский Александр",
+    city: "Санкт-Петербург",
+    profession: "Продуктовый дизайнер",
+    badge: "Скоро",
+    version: "0.0.9",
+};
+
+import { Image } from "astro:assets";
+import profile_photo from "@/assets/profile_image.png";
+import preview_1 from "@/assets/Project_preview_1.png";
+---
+
+<BaseLayout title="Сикорский Александр • Продуктовый дизайнер">
+    <!-- Block status -->
+    <section class="py-2.5 px-4">
+        <div class="flex justify-between items-center">
+            <div class="inline-flex items-center gap-2">
+                <StatusDot />
+                <p class="text-sm">Открыт для предложений</p>
+            </div>
+            <div class="inline-flex items-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-brand">
+                    <path d="M1.33325 4.49667C1.73325 4.83 2.13325 5.16333 2.99992 5.16333C4.66659 5.16333 4.66659 3.83 6.33325 3.83C8.06659 3.83 7.93325 5.16333 9.66659 5.16333C11.3333 5.16333 11.3333 3.83 12.9999 3.83C13.8666 3.83 14.2666 4.16333 14.6666 4.49667" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M1.33325 8.49667C1.73325 8.83 2.13325 9.16333 2.99992 9.16333C4.66659 9.16333 4.66659 7.83 6.33325 7.83C8.06659 7.83 7.93325 9.16333 9.66659 9.16333C11.3333 9.16333 11.3333 7.83 12.9999 7.83C13.8666 7.83 14.2666 8.16333 14.6666 8.49667" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M1.33325 12.4967C1.73325 12.83 2.13325 13.1633 2.99992 13.1633C4.66659 13.1633 4.66659 11.83 6.33325 11.83C8.06659 11.83 7.93325 13.1633 9.66659 13.1633C11.3333 13.1633 11.3333 11.83 12.9999 11.83C13.8666 11.83 14.2666 12.1633 14.6666 12.4967" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="text-sm">{identity.city}</p>
+            </div>
+        </div>
+    </section>
+    <!-- Block hero -->
+    <section  class="pt-4 pb-10 px-4">
+        <div class="flex flex-col gap-16">
+            <div>
+                <div class="relative mb-4 size-20 bg-gray-100 rounded-lg overflow-hidden">
+                    <Image src={profile_photo} alt="Фото" class="h-full w-full object-cover transition-transform duration-500 ease-out will-change-transform hover:scale-105" loading="eager" fetchpriority="high" />
+                    <div class="pointer-events-none absolute inset-0 rounded-[inherit] border border-gray-200/70"></div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-medium">{identity.firstName}</span>
+                    <span class="text-sm font-normal text-gray-500">{identity.profession}</span>
+                </div>
+            </div>
+            <div class="flex flex-col gap-6">
+                <h1 class="text-5xl font-handjet font-medium">Проектирую <span class="text-brand">B2B</span> и <span class="text-brand">B2E</span> сервисы, которые улучшают процессы</h1>
+                <div class="flex flex-wrap gap-2">
+                    <!-- Button group -->
+                    <Button title="Резюме" href="https://drive.google.com/file/d/1tvk-kXGQqfoPOgVryugEr1vGKlxiMbJB" target="_blank" variant="default" iconVariant="doc" />
+                    <Button title="Telegram" href="https://t.me/sikorskyalexander" target="_blank" />
+                    <CopyEmailButton />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Block with text about yourself -->
+    <section class="py-10 px-4">
+        <div class="flex flex-col gap-5 text-gray-700">
+            <p>Я занимаюсь цифровыми продуктами около шести лет, последние четыре года в роли ведущего дизайнера.</p>
+            <p>Развиваю сложные B2B- и B2E-сервисы, встроенные в ежедневные рабочие процессы. Проектирую мобильные приложения и веб-продукты с учётом масштабирования и долгосрочной поддержки, выстраивая системные сценарии и архитектуру интерфейсов.</p>
+            <p>Отвечаю за полный цикл продуктовых решений: от исследований до внедрения и оценки влияния на продуктовые метрики. Инициирую изменения, направленные на повышение прозрачности процессов и снижение операционных потерь.</p>
+        </div>
+    </section>
+    <!-- Block cases -->
+    <section>
+        <div class="px-4 pt-10 pb-6">
+            <h2 class="text-2xl font-bold">Избранные кейсы</h2>
+        </div>
+        <div class="divide-y divide-gray-200/70">
+            <!-- Block case #1 -->
+            <ProductCard
+                href="/wave-service/"
+                title="Wave Service"
+                description="Платформа для обработки сервисных заявок. Несколько лет развития продукта: от модернизации интерфейса до формирования масштабируемых UX-решений."
+                image={preview_1} imageAlt="Wave Service preview"
+                badge={identity.badge}
+            />
+        </div>
+    </section>
+    <!-- Block contacts -->
+    <section class="pt-30 pb-10 px-4 relative">
+        <div class="flex flex-col gap-6">
+            <div>
+                <h2 class="text-2xl font-bold mb-2">Контакты</h2>
+                <p>Если вы посмотрели кейсы и вам откликнулся мой подход — давайте пообщаемся.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <!-- Button group -->
+                <Button title="Telegram" href="https://t.me/sikorskyalexander" target="_blank" />
+                <Button title="LinkedIn" href="https://www.linkedin.com/in/alexander-sikorsky" target="_blank" />
+                <CopyEmailButton />
+            </div>
+        </div>
+        <small class="text-sm text-gray-300 absolute bottom-1 right-4 select-none">Ver. {identity.version}</small>
+    </section>
+</BaseLayout>

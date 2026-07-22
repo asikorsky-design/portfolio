@@ -1,0 +1,33 @@
+---
+import { Header, Footer, BackButton, ProgressiveBlur } from "@/components/index.ts";
+import '@/styles/global.css'
+const { frontmatter } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{frontmatter.title}</title>
+    </head>
+    <body class="min-h-dvh flex justify-center text-gray-900 bg-white font-geist">
+        <div class="w-full max-w-xl min-h-dvh flex flex-col bg-white divide-y divide-gray-200/70">
+            <Header />
+            <main class="grow px-4">
+                <!-- Button back -->
+                <section class="mt-16 mb-8">
+                    <BackButton href={frontmatter.backButton?.href ?? "/"} />
+                </section>
+                <!-- Block case -->
+                <article class="mb-16 prose prose-base prose-custom">
+                    <slot />
+                </article>
+            </main>
+            <Footer />
+        </div>
+        <ProgressiveBlur variant="no_border" />
+    </body>
+</html>

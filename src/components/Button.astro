@@ -1,0 +1,52 @@
+---
+import ArrowUpRight from "./icons/ArrowUpRight.astro";
+import ScrollText from "./icons/ScrollText.astro";
+import ArrowLeft from "./icons/ArrowLeft.astro";
+
+const linkBtnClass = "inline-flex items-center gap-1.5 select-none cursor-pointer transition-[background-color, transform] duration-300 btn-focus";
+const styles = {
+  default: { class: "bg-gray-900 text-white border border-gray-900 hover:bg-gray-700 active:scale-97", },
+  outline: { class: "bg-white text-gray-900 border border-gray-300 hover:bg-gray-100 active:scale-97", },
+} as const;
+
+const sizes = {
+  small: { class: "text-xs py-1.5 px-2.5 rounded-[8px]", },
+  default: { class: "text-sm py-2 px-4 rounded-[10px]", },
+} as const;
+
+const icons = {
+  link: ArrowUpRight,
+  doc: ScrollText,
+  back: ArrowLeft,
+  none: null,
+} as const;
+
+type Variant = keyof typeof styles;
+type Size = keyof typeof sizes;
+type IconVariant = keyof typeof icons;
+
+type IconBtnPosition = "inline-start" | "inline-end";
+type linkTarget = "_self" | "_blank";
+
+interface Props {
+  variant?: Variant;
+  sizesBtn?: Size;
+  title: string;
+  href?: string;
+  target?: linkTarget;
+  iconVariant?: IconVariant;
+  iconPosition?: IconBtnPosition;
+}
+const { title, href, target = "_self", variant = "outline", sizesBtn = "default", iconVariant = "link", iconPosition = "inline-end", }: Props = Astro.props;
+
+const selectedVariant = styles[variant];
+const selectedSize = sizes[sizesBtn];
+// const Icon = selectedVariant.icon;
+const Icon = icons[iconVariant];
+---
+
+<a href={href} target={target} rel="noopener noreferrer" class={`${linkBtnClass} ${selectedVariant.class} ${selectedSize.class}`}>
+    {Icon && iconPosition === "inline-start" && <Icon />}
+    <span>{title}</span>
+    {Icon && iconPosition === "inline-end" && <Icon />}
+</a>

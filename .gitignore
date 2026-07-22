@@ -1,0 +1,30 @@
+# Astro / Vite
+dist/
+.astro/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Зависимости и кэш
+node_modules/
+.npm/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+
+# Секреты и настройки окружения
+*.local
+.env
+.env.*
+!.env.example
+
+# IDE и ОС
+.vscode/
+.zed/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+---
+import Button from "@/components/Button.astro";
+
+import { Image } from "astro:assets";
+import profile_photo from "@/assets/profile_image.png";
+---
+
+<header class="px-4">
+    <div class="flex justify-between items-center py-2.5 ">
+        <a href="/" aria-label="Портфолио - Сикорский Александр" class="group flex link-focus">
+            <div class="inline-flex items-center gap-2">
+                    <div class="relative rounded-full overflow-hidden">
+                        <Image src={profile_photo} alt="Фото" class="aspect-square w-9 h-full object-cover" loading="eager" fetchpriority="high" />
+                        <div class="pointer-events-none absolute inset-0 rounded-[inherit] border border-gray-200/70"></div>
+                    </div>
+                    <p class="text-sm/tight font-medium text-gray-900">Сикорский Александр</p>
+            </div>
+        </a>
+        <div class="inline-flex items-center gap-2">
+            <Button title="Telegram" href="https://t.me/sikorskyalexander" target="_blank" sizesBtn="small" />
+            <Button title="Резюме" href="https://drive.google.com/file/d/1tvk-kXGQqfoPOgVryugEr1vGKlxiMbJB" target="_blank" variant="default" sizesBtn="small" iconVariant="doc" />
+        </div>
+    </div>
+</header>

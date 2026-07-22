@@ -1,0 +1,14 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  // Определяет список файлов, которые компилятор обязан проверять.
+  "include": [".astro/types.d.ts", "**/*"],
+  // Исключает указанные папки из процесса проверки и компиляции.
+  "exclude": ["dist", "node_modules", ".astro", ".git"],
+  // Блок для детальной настройки самого компилятора TypeScript.
+  "compilerOptions": {
+    // Запрещает неявное использование значений null и undefined.
+    "strictNullChecks": true,
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] },
+  }
+}

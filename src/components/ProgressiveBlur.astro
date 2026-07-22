@@ -1,0 +1,43 @@
+---
+const styles = {
+  border: { class: "border-x border-x-gray-200/65 border-y-0", },
+  no_border: { class: "border-x-0 border-y-0", },
+};
+type Variant = keyof typeof styles;
+interface Props {
+  variant?: Variant;
+}
+const { variant = "border", }: Props = Astro.props;
+const selectedVariant = styles[variant];
+---
+
+<!-- Bottom blur -->
+<div class={`pointer-events-none fixed w-full max-w-xl bottom-0 left-1/2 -translate-x-1/2 z-50 h-16 hidden sm:block ${selectedVariant.class}`}>
+    <div id="bottom-blur-inner" class="absolute inset-0 opacity-0 transition-opacity duration-300 transform-gpu will-change-[opacity] backdrop-blur-sm mask-[linear-gradient(to_top,white_0%,white_40%,transparent_100%)] bg-white/20"></div>
+    <!-- <div class="absolute inset-0 bg-linear-to-t from-white/80 to-transparent"></div> -->
+</div>
+
+<script>
+    const isDesktop = window.matchMedia("(min-width: 640px)").matches
+    // const topBlur = document.getElementById("top-blur")
+    // const bottomBlur = document.getElementById("bottom-blur")
+    // const topBlur = document.getElementById("top-blur-inner") as HTMLDivElement
+    if (isDesktop) {
+        const bottomBlur = document.getElementById("bottom-blur-inner") as HTMLDivElement
+
+        function updateBlurVisibility() {
+            const scrollTop = window.scrollY
+            const windowHeight = window.innerHeight
+            const documentHeight = document.documentElement.scrollHeight
+            const distanceFromBottom = documentHeight - (scrollTop + windowHeight)
+
+            // topBlur.style.opacity = `${Math.min(scrollTop / 80, 1)}`
+            // bottomBlur.style.opacity = `${Math.min(distanceFromBottom / 80, 1)}`
+            const opacity = Math.max(Math.min(distanceFromBottom / 80, 1))
+            bottomBlur.style.opacity = `${opacity}`
+        }
+
+        window.addEventListener("scroll", updateBlurVisibility, { passive: true })
+        updateBlurVisibility()
+    }
+</script>
